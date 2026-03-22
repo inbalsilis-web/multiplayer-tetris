@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "universes_allowed": ["the-simpsons"],
+  "max_agents_per_universe": 12,
+  "overflow_strategy": "diegetic-expansion",
+  "reserved_names": ["Scribe", "Ralph"]
+}

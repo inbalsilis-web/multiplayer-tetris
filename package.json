@@ -1,0 +1,27 @@
+{
+  "name": "@tetris/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev -w @tetris/client",
+    "dev:server": "npm run dev -w @tetris/server",
+    "build": "npm run build -w @tetris/shared && npm run build -w @tetris/server && npm run build -w @tetris/client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint packages/*/src/**/*.{ts,tsx}",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx,css,json}\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx,css,json}\""
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0"
+  }
+}
