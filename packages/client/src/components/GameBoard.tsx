@@ -19,6 +19,7 @@ import {
   calculateScore,
   createBag,
   randomPiece,
+  holdPiece as engineHoldPiece,
 } from "@tetris/shared";
 import type { ScoreState } from "@tetris/shared";
 import {
@@ -212,22 +213,34 @@ export function GameBoard() {
     tickTimerRef.current = requestAnimationFrame(gameLoop);
   }, [gameLoop, syncDisplay]);
 
-  /** Handle hold piece */
+  /** Handle hold piece — uses shared engine function for collision-safe swap */
   const holdPiece = useCallback(() => {
     const g = gameRef.current;
     if (!g.canHold || !g.currentPiece) return;
 
-    const currentType = g.currentPiece.type;
+    const result = engineHoldPiece(g.board, g.currentPiece, g.heldPiece);
 
-    if (g.heldPiece) {
-      g.currentPiece = createPiece(g.heldPiece);
-    } else {
-      spawnNext();
+    g.heldPiece = result.heldType;
+    g.canHold = false;
+
+    if (result.collision) {
+      // Swapped piece can't fit on the board — game over
+      g.gameOver = true;
+      g.currentPiece = null;
+      syncDisplay();
+      return;
     }
 
-    g.heldPiece = currentType;
-    g.canHold = false;
-  }, [spawnNext]);
+    if (result.needsSpawn) {
+      // First hold — spawn next piece from queue
+      spawnNext();
+      // spawnNext resets canHold to true; override it back to false
+      g.canHold = false;
+    } else {
+      // Swap — use the piece returned by engine
+      g.currentPiece = result.currentPiece;
+    }
+  }, [spawnNext, syncDisplay]);
 
   /** Keyboard handler */
   useEffect(() => {
