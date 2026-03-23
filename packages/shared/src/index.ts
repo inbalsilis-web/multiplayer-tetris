@@ -22,6 +22,29 @@ export type {
   ServerToClientEvents,
 } from "./types/game.js";
 
+// Engine
+export {
+  createBoard,
+  lockPiece,
+  clearLines,
+  checkCollision,
+  movePiece,
+  rotatePiece,
+  hardDrop,
+  getGhostY,
+  createPiece,
+  getPieceColor,
+  getRotationShape,
+  getWallKicks,
+  TETROMINO_DEFINITIONS,
+  PIECE_DEFINITIONS,
+  calculateScore,
+  createBag,
+  randomPiece,
+} from "./engine/index.js";
+
+export type { ScoreState, BagState } from "./engine/index.js";
+
 // Constants
 export {
   BOARD_ROWS,
