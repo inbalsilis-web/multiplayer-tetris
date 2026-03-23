@@ -41,9 +41,10 @@ export {
   calculateScore,
   createBag,
   randomPiece,
+  holdPiece,
 } from "./engine/index.js";
 
-export type { ScoreState, BagState } from "./engine/index.js";
+export type { ScoreState, BagState, HoldResult } from "./engine/index.js";
 
 // Constants
 export {

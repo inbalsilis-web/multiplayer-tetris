@@ -19,3 +19,5 @@ export { calculateScore } from "./scoring.js";
 export type { ScoreState } from "./scoring.js";
 export { createBag, randomPiece } from "./randomizer.js";
 export type { BagState } from "./randomizer.js";
+export { holdPiece } from "./hold.js";
+export type { HoldResult } from "./hold.js";
