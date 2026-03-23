@@ -35,11 +35,13 @@
   - engine/rotation.ts — rotatePiece(board, piece, dir) with SRS wall kicks
   - engine/scoring.ts — calculateScore(lines, state) → ScoreState object
   - engine/randomizer.ts — 7-bag randomPiece({bag}) → {type, bag}
-- **API convention:** Board-first arg order (board, piece) — aligned with Nelson's test suite (74 tests all pass)
+  - engine/hold.ts — holdPiece(board, currentPiece, heldType) → HoldResult with collision detection
+- **API convention:** Board-first arg order (board, piece) — aligned with Nelson's test suite (81 tests all pass)
 - **Canvas renderer:** packages/client/src/game/GameRenderer.ts — CELL_SIZE=30px, bevel-style cells, ghost piece, next/hold previews
 - **GameBoard component:** packages/client/src/components/GameBoard.tsx — React component with requestAnimationFrame render loop + gravity tick, keyboard controls, score/level/lines display, game over overlay
 - **Keyboard mapping:** ←→ move, ↑ rotate CW, Z rotate CCW, ↓ soft drop (+1pt), Space hard drop (+2pt/row), C hold
 - **Styling:** Dark neon aesthetic in App.css, responsive layout with sidebars for score/hold/next
+- **Hold piece fix (2026-03-22):** Hold was inlined in GameBoard with no collision check on swap and a canHold race with spawnNext. Fixed by creating shared engine/hold.ts, adding collision detection for swap, and explicitly overriding canHold after spawnNext. 7 new tests added.
 
 ## Team Status
 - **Lisa:** Server-authoritative GameEngine + multiplayer backend complete. Ready for Socket.io integration.
